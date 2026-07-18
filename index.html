@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Fretes - Ceará</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .titulo-secao {
+            background-color: #27ae60;
+            color: #ffffff;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            margin: 15px 0 10px 0;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .titulo-secao:first-of-type {
+            margin-top: 0;
+        }
+        .campo-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 12px;
+        }
+        .campo-container label {
+            font-weight: bold;
+            font-size: 11px;
+            color: #333333;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px; /* Evita zoom automático no celular */
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #333333;
+        }
+        input:focus, select:focus {
+            border-color: #27ae60;
+            outline: none;
+        }
+        input[readonly] {
+            background-color: #eeeeee;
+            color: #555555;
+            font-weight: bold;
+        }
+        .btn-limpar {
+            background-color: #c0392b;
+            color: #ffffff;
+            text-align: center;
+            font-weight: bold;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+        .btn-limpar:active {
+            background-color: #962d22;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- MUNICÍPIOS CEARA -->
+    <div class="titulo-secao">MUNICÍPIOS CEARA</div>
+    <div class="campo-container">
+        <label>MUNICÍPIOS</label>
+        <select id="municipio" onchange="calcular()">
+            <option value="">Selecione o Município...</option>
+            <option value="497.0">ABAIARA</option>
+            <option value="72.0">ACARAPE</option>
+            <option value="238.0">ACARAU</option>
+            <option value="351.0">ACOPIARA</option>
+            <option value="417.0">AIUABA</option>
+            <option value="271.0">ALCANTARAS</option>
+            <option value="498.0">ALTANEIRA</option>
+            <option value="246.0">ALTO SANTO</option>
+            <option value="175.0">AMONTADA</option>
+            <option value="455.0">ANTONINA DO NORTE</option>
+            <option value="118.0">APUIARÉS</option>
+            <option value="33.6">AQUIRAZ</option>
+            <option value="151.0">ARACATI</option>
+            <option value="95.7">ARACOIABA</option>
+            <option value="335.0">ARARENDÁ</option>
+            <option value="543.0">ARARIPE</option>
+            <option value="154.0">ARATUBA</option>
+            <option value="385.0">ARNEIROZ</option>
+            <option value="474.0">ASSARÉ</option>
+            <option value="444.0">AURORA</option>
+            <option value="413.0">BAIXIO</option>
+            <option value="224.0">BANABUIU</option>
+            <option value="503.0">BARBALHA</option>
+            <option value="85.0">BARREIRA</option>
+            <option value="451.0">BARRO</option>
+            <option value="388.0">BARROQUINHA</option>
+            <option value="113.0">BATURITE</option>
+            <option value="84.9">BEBERIBE</option>
+            <option value="238.0">BELA CRUZ</option>
+            <option value="220.0">BOA VIAGEM</option>
+            <option value="499.0">BREJO SANTO</option>
+            <option value="357.0">CAMOCIM</option>
+            <option value="509.0">CAMPOS SALES</option>
+            <option value="118.0">CANINDE</option>
+            <option value="111.0">CAPISTRANO</option>
+            <option value="98.2">CARIDADE</option>
+            <option value="276.0">CARIRE</option>
+            <option value="465.0">CARIRIAÇU</option>
+            <option value="400.0">CARIÚS</option>
+            <option value="327.0">CARNAUBAL</option>
+            <option value="63.9">CASCAVEL</option>
+            <option value="405.0">CATARINA</option>
+            <option value="259.0">CATUNDA</option>
+            <option value="394.0">CEDRO</option>
+            <option value="401.0">CHAVAL</option>
+            <option value="188.0">CHORO</option>
+            <option value="68.8">CHOROZINHO</option>
+            <option value="292.0">COREAU</option>
+            <option value="350.0">CRATEÚS</option>
+            <option value="502.0">CRATO</option>
+            <option value="335.0">CROATA</option>
+            <option value="245.0">CRUZ</option>
+            <option value="331.0">DEP.IRAPUAN PINHEIRO</option>
+            <option value="314.0">ERERÉ</option>
+            <option value="24.2">EUSEBIO</option>
+            <option value="470.0">FARIAS BRITO</option>
+            <option value="214.0">FORQUILHA</option>
+            <option value="135.0">FORTIM</option>
+            <option value="296.0">FRECHEIRINHA</option>
+            <option value="127.0">GENERAL SAMPAIO</option>
+            <option value="315.0">GRAÇA</option>
+            <option value="328.0">GRANJA</option>
+            <option value="444.0">GRANJEIRO</option>
+            <option value="262.0">GROAIRAS</option>
+            <option value="49.4">GUAIUBA</option>
+            <option value="301.0">GUARACIABA DO NORTE</option>
+            <option value="106.0">GUARAMIRANGA</option>
+            <option value="251.0">HIDROLANDIA</option>
+            <option value="45.5">HORIZONTE</option>
+            <option value="141.0">IBARETAMA</option>
+            <option value="314.0">IBIAPINA</option>
+            <option value="194.0">IBICUITINGA</option>
+            <option value="204.0">ICAPUÍ</option>
+            <option value="359.0">ICÓ</option>
+            <option value="365.0">IGUATU</option>
+            <option value="305.0">INDEPENDENCIA</option>
+            <option value="353.0">IPAPORANGA</option>
+            <option value="412.0">IPAUMIRIM</option>
+            <option value="295.0">IPU</option>
+            <option value="303.0">IPUEIRAS</option>
+            <option value="284.0">IRACEMA</option>
+            <option value="154.0">IRAUÇUBA</option>
+            <option value="162.0">ITAIÇABA</option>
+            <option value="30.4">ITAITINGA</option>
+            <option value="129.0">ITAPAGÉ</option>
+            <option value="135.0">ITAPIPOCA</option>
+            <option value="128.0">ITAPIUNA</option>
+            <option value="211.0">ITAREMA</option>
+            <option value="213.0">ITATIRA</option>
+            <option value="244.0">JAGUARETAMA</option>
+            <option value="227.0">JAGUARIBARA</option>
+            <option value="293.0">JAGUARIBE</option>
+            <option value="193.0">JAGUARUANA</option>
+            <option value="540.0">JARDIM</option>
+            <option value="523.0">JATI</option>
+            <option value="295.0">JIJOCA DE JERICOACOARA</option>
+            <option value="493.0">JUAZEIRO DO NORTE</option>
+            <option value="397.0">JUCÁS</option>
+            <option value="417.0">LAVRAS DA MANGABEIRA</option>
+            <option value="197.0">LIMOEIRO DO NORTE</option>
+            <option value="23.4">MARACANAU</option>
+            <option value="25.9">MARANGUAPE</option>
+            <option value="229.0">MARCO</option>
+            <option value="315.0">MARTINÓPOLE</option>
+            <option value="255.0">MASSAPÉ</option>
+            <option value="490.0">MAURITI</option>
+            <option value="264.0">MERUOCA</option>
+            <option value="478.0">MILAGRES</option>
+            <option value="191.0">MIRAIMA</option>
+            <option value="505.0">MISSÃO VELHA</option>
+            <option value="304.0">MOMBAÇA</option>
+            <option value="282.0">MONSENHOR TABOSA</option>
+            <option value="167.0">MORADA NOVA</option>
+            <option value="303.0">MORAÚJO</option>
+            <option value="215.0">MORRINHOS</option>
+            <option value="294.0">MUCAMBO</option>
+            <option value="118.0">MULUNGU</option>
+            <option value="511.0">NOVA OLINDA</option>
+            <option value="303.0">NOVA RUSSAS</option>
+            <option value="398.0">NOVO ORIENTE</option>
+            <option value="101.0">OCARA</option>
+            <option value="340.0">ORÓS</option>
+            <option value="53.5">PACAJUS</option>
+            <option value="36.7">PACATUBA</option>
+            <option value="102.0">PACOTI</option>
+            <option value="306.0">PACUJA</option>
+            <option value="155.0">PALHANO</option>
+            <option value="71.1">PALMACIA</option>
+            <option value="91.9">PARACURU</option>
+            <option value="95.0">PARAIPABA</option>
+            <option value="405.0">PARAMBU</option>
+            <option value="101.0">PARAMOTI</option>
+            <option value="263.0">PEDRA BRANCA</option>
+            <option value="543.0">PENAFORTE</option>
+            <option value="91.3">PENTECOSTE</option>
+            <option value="328.0">PEREIRO</option>
+            <option value="51.3">PINDORETAMA</option>
+            <option value="296.0">PIQUET CARNEIRO</option>
+            <option value="284.0">PIRES FERREIRA</option>
+            <option value="348.0">PORANGA</option>
+            <option value="517.0">PORTEIRAS</option>
+            <option value="513.0">POTENGI</option>
+            <option value="282.0">POTIRETAMA</option>
+            <option value="409.0">QUITERIANÓPOLES</option>
+            <option value="169.0">QUIXADA</option>
+            <option value="341.0">QUIXELÓ</option>
+            <option value="212.0">QUIXERAMOBIM</option>
+            <option value="196.0">QUIXERE</option>
+            <option value="74.5">REDENÇÃO</option>
+            <option value="276.0">RERIUTABA</option>
+            <option value="167.0">RUSSAS</option>
+            <option value="445.0">SABOEIRO</option>
+            <option value="536.0">SALITRE</option>
+            <option value="223.0">SANTA QUITERIA</option>
+            <option value="246.0">SANTANA DO ACARAÚ</option>
+            <option value="532.0">SANTANA DO CARIRI</option>
+            <option value="330.0">SÃO BENEDITO</option>
+            <option value="60.1">SÃO GONÇALO DO AMARANTE</option>
+            <option value="218.0">SÃO JOÃO DO JAGUARIBE</option>
+            <option value="82.3">SÃO LUIS DO CURU</option>
+            <option value="266.0">SENADOR POMPEU</option>
+            <option value="282.0">SENADOR SÁ</option>
+            <option value="245.0">SOBRAL</option>
+            <option value="275.0">SOLONÓPOLE</option>
+            <option value="210.0">TABULEIRO DO NORTE</option>
+            <option value="287.0">TAMBORIL</option>
+            <option value="436.0">TARRAFAS</option>
+            <option value="342.0">TAUA</option>
+            <option value="141.0">TEJUÇUOCA</option>
+            <option value="331.0">TIANGUA</option>
+            <option value="126.0">TRAIRI</option>
+            <option value="111.0">TURURU</option>
+            <option value="322.0">UBAJARA</option>
+            <option value="402.0">UMARI</option>
+            <option value="94.7">UMIRIM</option>
+            <option value="114.0">URUBURETAMA</option>
+            <option value="294.0">URUOCA</option>
+            <option value="262.0">VARJOTA</option>
+            <option value="435.0">VARZEA ALEGRE</option>
+            <option value="362.0">VIÇOSA DO CEARA</option>
+        </select>
+    </div>
+
+    <!-- DADOS DA VIAGEM -->
+    <div class="titulo-secao">DADOS DA VIAGEM</div>
+    
+    <div class="campo-container">
+        <label>KM DESTINO</label>
+        <input type="text" id="kmDestino" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>DURAÇÃO DA VIAGEM (IDA-VOLTA)</label>
+        <input type="text" id="duracaoViagem" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>MEDIA DE CONSUMO</label>
+        <input type="number" id="mediaConsumo" inputmode="decimal" step="any" oninput="calcular()">
+    </div>
+
+    <div class="campo-container">
+        <label>LITROS POR KM</label>
+        <input type="text" id="litrosPorKm" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>PREÇO DIESEL S-10</label>
+        <input type="number" id="precoDiesel" inputmode="decimal" step="any" oninput="calcular()">
+    </div>
+
+    <div class="campo-container">
+        <label>COMBUSTIVEL DIESEL S-10</label>
+        <input type="text" id="combustivelDiesel" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>PREÇO ARLA32</label>
+        <input type="number" id="precoArla" inputmode="decimal" step="any" oninput="calcular()">
+    </div>
+
+    <div class="campo-container">
+        <label>COMBUSTIVEL ARLA32</label>
+        <input type="text" id="combustivelArla" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>ALIMENTAÇÃO</label>
+        <input type="text" id="alimentacao" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>GASTOS DA VIAGEM</label>
+        <input type="text" id="gastosViagem" readonly>
+    </div>
+
+    <!-- TABELA DE QUILOMETRAGEM -->
+    <div class="titulo-secao">TABELA DE QUILOMETRAGEM</div>
+    
+    <div class="campo-container">
+        <label>VALORES DE QUILOMETRAGEM</label>
+        <input type="text" id="valoresQuilometrage" readonly>
+    </div>
+
+    <!-- VALOR A COBRAR NO FRETE -->
+    <div class="titulo-secao">VALOR A COBRAR NO FRETE</div>
+
+    <div class="campo-container">
+        <label>VALOR DO KM</label>
+        <input type="text" id="valorDoKm" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>CARGA e DESCARGA</label>
+        <input type="text" id="cargaDescarga" readonly>
+    </div>
+
+    <div class="campo-container">
+        <label>VALOR DO FRETE</label>
+        <input type="text" id="valorFrete" readonly>
+    </div>
+
+    <!-- BOTÃO LIMPAR -->
+    <button class="btn-limpar" onclick="limpar()">LIMPAR</button>
+
+</div>
+
+<script>
+    function formatarMoeda(valor) {
+        if (isNaN(valor) || valor === null || valor === Infinity) return "R$ 0,00";
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatarNumeroBR(valor) {
+        if (isNaN(valor)) return "0,00";
+        return valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function obterValorQuilometragem(km) {
+        if (km <= 20) return 5.00;
+        if (km <= 50) return 5.00;
+        if (km <= 80) return 5.00;
+        if (km <= 100) return 5.00;
+        if (km <= 110) return 4.50;
+        if (km <= 120) return 4.50;
+        if (km <= 130) return 4.50;
+        if (km <= 140) return 4.50;
+        if (km <= 150) return 4.50;
+        if (km <= 160) return 3.50;
+        if (km <= 170) return 3.50;
+        if (km <= 180) return 3.50;
+        if (km <= 190) return 3.50;
+        if (km <= 200) return 3.50;
+        if (km <= 210) return 3.00;
+        if (km <= 220) return 3.00;
+        if (km <= 230) return 3.00;
+        if (km <= 240) return 3.00;
+        if (km <= 250) return 3.00;
+        return 2.60; // 260km até 300km (e acima) conforme sua lista
+    }
+
+    function calcular() {
+        const select = document.getElementById("municipio");
+        const kmDestino = parseFloat(select.value);
+
+        if (!kmDestino) {
+            return;
+        }
+
+        // KM DESTINO = MUNICÍPIOS
+        document.getElementById("kmDestino").value = kmDestino.toLocaleString('pt-BR') + " km";
+
+        // DURAÇÃO DA VIAGEM (IDA-VOLTA) = KM DESTINO / 70 * 2 (arredondado para cima)
+        const duracao = Math.ceil((kmDestino / 70) * 2);
+        document.getElementById("duracaoViagem").value = duracao;
+
+        // VALORES DE ENTRADA
+        const mediaConsumo = parseFloat(document.getElementById("mediaConsumo").value) || 0;
+        const precoDiesel = parseFloat(document.getElementById("precoDiesel").value) || 0;
+        const precoArla = parseFloat(document.getElementById("precoArla").value) || 0;
+
+        let litrosPorKm = 0;
+        let combustivelDiesel = 0;
+        let combustivelArla = 0;
+
+        if (mediaConsumo > 0) {
+            // LITROS POR KM = (KM DESTINO / MEDIA DE CONSUMO) * 2
+            litrosPorKm = (kmDestino / mediaConsumo) * 2;
+            combustivelDiesel = litrosPorKm * precoDiesel;
+            // COMBUSTIVEL ARLA32 = LITROS POR KM * 0,05 * PREÇO ARLA32
+            combustivelArla = litrosPorKm * 0.05 * precoArla;
+        }
+
+        // ALIMENTAÇÃO = (DURAÇÃO DA VIAGEM / 12) * 200
+        const alimentacao = (duracao / 12) * 200;
+
+        // GASTOS DA VIAGEM = COMBUSTIVEL DIESEL S-10 + COMBUSTIVEL ARLA32 + ALIMENTAÇÃO
+        const gastosViagem = combustivelDiesel + combustivelArla + alimentacao;
+
+        // TABELA DE QUILOMETRAGEM
+        const valorKmTabela = obterValorQuilometragem(kmDestino);
+        const cargaDescargaFixo = 533.40;
+
+        // VALOR DO FRETE = (KM DESTINO * VALORES DE QUILOMETRAGEM * 2) + CARGA e DESCARGA
+        const valorFrete = (kmDestino * valorKmTabela * 2) + cargaDescargaFixo;
+
+        // PREENCHIMENTO DOS CAMPOS FORMATADOS
+        document.getElementById("litrosPorKm").value = formatarNumeroBR(litrosPorKm);
+        document.getElementById("combustivelDiesel").value = formatarMoeda(combustivelDiesel);
+        document.getElementById("combustivelArla").value = formatarMoeda(combustivelArla);
+        document.getElementById("alimentacao").value = formatarMoeda(alimentacao);
+        document.getElementById("gastosViagem").value = formatarMoeda(gastosViagem);
+        
+        document.getElementById("valoresQuilometrage").value = formatarMoeda(valorKmTabela);
+        document.getElementById("valorDoKm").value = formatarMoeda(valorKmTabela);
+        document.getElementById("cargaDescarga").value = formatarMoeda(cargaDescargaFixo);
+        document.getElementById("valorFrete").value = formatarMoeda(valorFrete);
+    }
+
+    function limpar() {
+        document.getElementById("municipio").value = "";
+        document.getElementById("kmDestino").value = "";
+        document.getElementById("duracaoViagem").value = "";
+        document.getElementById("mediaConsumo").value = "";
+        document.getElementById("litrosPorKm").value = "";
+        document.getElementById("precoDiesel").value = "";
+        document.getElementById("combustivelDiesel").value = "";
+        document.getElementById("precoArla").value = "";
+        document.getElementById("combustivelArla").value = "";
+        document.getElementById("alimentacao").value = "";
+        document.getElementById("gastosViagem").value = "";
+        document.getElementById("valoresQuilometrage").value = "";
+        document.getElementById("valorDoKm").value = "";
+        document.getElementById("cargaDescarga").value = "";
+        document.getElementById("valorFrete").value = "";
+    }
+</script>
+
+</body>
+</html>
